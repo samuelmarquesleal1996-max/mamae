@@ -1,0 +1,1 @@
+{"name": "Ajudante da Mamãe", "short_name": "Mamãe", "start_url": "./", "display": "standalone", "background_color": "#ffe4ef", "theme_color": "#ff8fb8", "icons": [{"src": "icone.png", "sizes": "512x512", "type": "image/png"}]}
