@@ -49,6 +49,12 @@ header .i{width:1em;height:1em;vertical-align:-.1em;color:#fff}
 .gapAlert{background:#fff0c4;color:#523c06;border:1px solid #e8ba58;border-radius:16px;padding:12px}
 section:nth-of-type(4) .card{border-top-color:#c4a8f5}
 .tabs button{font-size:11.5px;padding:8px 2px}
+#s-bebe .hero{text-align:center;color:#fff;background:linear-gradient(135deg,#ff8fb8,#b58cff 60%,#74c0ff);border-radius:26px;padding:18px 14px;margin-bottom:14px}
+#s-bebe .hero .pred{color:#fff}.face{font-size:44px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.chips div{background:#fff;color:#6b4c8a;border-radius:16px;padding:10px 2px;font-size:12px}.chips b{display:block;font-size:18px}
+#s-bebe summary{font-weight:800;color:#6b4c8a;cursor:pointer}#s-bebe details details{border-top:1px solid #f0dff2;padding:10px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:10px}.g2 label{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;font-size:13px}.g2 .all{grid-column:1/-1}.g2 .note{width:100%;min-width:0;box-sizing:border-box}
+.bar{height:10px;background:#f0e6fb;border-radius:9px;margin:6px 0}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff8fb8,#b58cff)}
 </style><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mamãe">
 <meta name="theme-color" content="#ff8fb8">
@@ -57,6 +63,7 @@ section:nth-of-type(4) .card{border-top-color:#c4a8f5}
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="aL" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 12H8m3-3-3 3 3 3"/></symbol>
+<symbol id="baby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9 15q3 2 6 0M12 3q3 1 1 3"/></symbol>
 <symbol id="aR" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12h7m-3-3 3 3-3 3"/></symbol>
 <symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h14m-4-4 4 4-4 4M20 16H6m4-4-4 4 4 4"/></symbol>
 <symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" fill="currentColor"/></symbol>
@@ -121,35 +128,45 @@ section:nth-of-type(4) .card{border-top-color:#c4a8f5}
   <button class="btn g" style="margin-top:8px" onclick="exportCsv()"><svg class="i"><use href="#dl"/></svg> Exportar CSV</button> <button class="btn g" style="margin-top:8px" onclick="clearAll()"><svg class="i"><use href="#trash"/></svg> Apagar tudo</button></div>
 </section>
 
-<div style="position:fixed;bottom:79px;left:10px;right:10px;z-index:2;display:grid;gap:6px;pointer-events:none">
+<div style="position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px;z-index:2;display:grid;gap:6px;pointer-events:none">
  <div class="gapAlert" id="feedGapAlert" role="status" hidden></div>
  <div class="gapAlert" id="diaperAlert" role="status" hidden></div>
- <button id="muteBtn" class="btn s" style="pointer-events:auto;padding:12px" onclick="mute()" hidden>Silenciar alarme</button>
+ <button id="muteBtn" class="btn s" style="pointer-events:auto;width:auto;justify-self:end;padding:8px 14px;font-size:13px" onclick="mute()" hidden>Silenciar alarme</button>
 </div>
 <section id="s-prev">
- <div class="card"><h3>Mamadas: previsão e avisos</h3><div id="predFeed"></div><div class="c2" id="feedCountdownBox" hidden><small>Tempo até a próxima mamada estimada</small><div id="feedCountdown" style="font-size:clamp(22px,6vw,36px);font-weight:800;color:#6b4c8a;font-variant-numeric:tabular-nums"></div></div>
+ <div class="card"><h3>Mamadas: previsão</h3><div id="predFeed"></div><div class="c2" id="feedCountdownBox" hidden><small>Tempo até a próxima mamada estimada</small><div id="feedCountdown" style="font-size:clamp(22px,6vw,36px);font-weight:800;color:#6b4c8a;font-variant-numeric:tabular-nums"></div></div></div>
+ <div class="card"><h3>Fraldas: previsão</h3><div id="predDia"></div></div>
+ <div class="card"><h3>Alerta entre mamadas</h3>
+ <label for="feedLimit">Avisar após quantas horas sem iniciar uma mamada registrada?</label>
+ <input class="note" id="feedLimit" type="number" min="0.5" step="0.5" inputmode="decimal" placeholder="Deixe em branco para desativar">
+ <button class="btn g" onclick="saveFeedLimit()">Salvar limite</button>
+ <p id="feedLimitStatus"></p></div>
+ <div class="card"><h3>Alerta entre trocas</h3>
+ <label for="diaperLimit">Avisar após quantas horas sem uma troca registrada?</label>
+ <input class="note" id="diaperLimit" type="number" min="0.5" step="0.5" inputmode="decimal" placeholder="Em branco = automático">
+ <button class="btn g" onclick="saveDiaperLimit()">Salvar limite</button>
+ <p id="diaperLimitStatus"></p></div>
+ <div class="card"><h3>Avisos e notificações</h3>
  <p><label><input id="feedAlerts" type="checkbox" onchange="toggleFeedAlerts(this.checked)"> Avisar no app no horário estimado</label></p>
  <button id="notifyBtn" class="btn g" onclick="enableNotifications()">Ativar notificações do navegador</button><p class="c2"><small id="notifyStatus"></small></p><button id="soundBtn" class="btn g" style="margin-bottom:8px" onclick="toggleAlertSound()" aria-pressed="false">Ativar e testar som de alerta</button><small id="soundStatus" role="status"></small><button id="vibrationBtn" class="btn g" style="margin:8px 0" onclick="toggleVibration()" aria-pressed="false">Ativar e testar vibração</button><small id="vibrationStatus" role="status"></small>
  <button id="calendarFeed" class="btn g" onclick="calendarFeed()" disabled>Adicionar ao calendário (.ics)</button>
  <p><small>O aviso no app precisa da página aberta e ativa. Para um aviso fora do app, importe o evento no seu calendário e confira o alerta. A estimativa não é uma orientação para esperar: ofereça o peito se o bebê der sinais de fome.</small></p></div>
- <div class="card"><h3>Alerta entre mamadas</h3>
- <label for="feedLimit">Avisar após quantas horas sem iniciar uma mamada registrada?</label>
- <input class="note" id="feedLimit" type="number" min="0.5" step="0.5" inputmode="decimal" placeholder="Deixe em branco para desativar">
- <button class="btn g" onclick="saveFeedLimit()">Salvar limite</button> <button class="btn g" style="margin-top:8px" onclick="enableNotifications()">Permitir notificações do navegador</button>
- <p id="feedLimitStatus"></p></div>
- <div class="card"><h3>Fraldas: previsão</h3><div id="predDia"></div></div>
- <div class="card"><h3>Alerta entre trocas</h3>
- <label for="diaperLimit">Avisar após quantas horas sem uma troca registrada?</label>
- <input class="note" id="diaperLimit" type="number" min="0.5" step="0.5" inputmode="decimal" placeholder="Em branco = automático">
- <button class="btn g" onclick="saveDiaperLimit()">Salvar limite</button> <button class="btn g" style="margin-top:8px" onclick="enableNotifications()">Permitir notificações do navegador</button>
- <p id="diaperLimitStatus"></p></div>
 </section>
 
+<section id="s-bebe">
+<div class="hero"><div class="face">👶</div><div id="b_idade"></div><div id="b_chips" class="chips"></div></div>
+<details class="card" id="b_dados"><summary>📝 Dados do bebê</summary><div class="g2"><label class="all">Nome<input class="note" id="b_nome" type="text" ></label><label class="all">Nascimento<input class="note" id="b_nasc" type="date" ></label><label>Sexo<select class="note" id="b_sexo"><option value="">Escolha</option><option value="F">Menina</option><option value="M">Menino</option></select></label><label class="">Semanas de gestação<input class="note" id="b_sem" type="text" inputmode="decimal"></label><label class="">Peso ao nascer (kg)<input class="note" id="b_peso" type="text" inputmode="decimal"></label><label class="">Altura ao nascer (cm)<input class="note" id="b_alt" type="text" inputmode="decimal"></label></div><button class="btn g" onclick="saveBaby()">Salvar dados</button></details>
+<div class="card"><h3>📈 Crescimento</h3><div id="b_cresc"></div><p class="c2"><small>A faixa da OMS é uma referência. O pediatra avalia a curva ao longo do tempo.</small></p></div>
+<details class="card" id="b_nova"><summary>⚖️ Nova medida</summary><div class="g2"><label class="all">Data<input class="note" id="m_d" type="date" ></label><label class="">Peso (kg)<input class="note" id="m_kg" type="text" inputmode="decimal"></label><label class="">Altura (cm)<input class="note" id="m_cm" type="text" inputmode="decimal"></label></div><button class="btn g" onclick="addMed()">Registrar medida</button><div id="b_med"></div></details>
+<div class="card"><h3>💉 Vacinas</h3><div id="b_vac"></div><p class="c2"><small>Calendário do SUS 2026. Confirme na caderneta e no posto.</small></p></div>
+<div class="card"><h3>🩺 Dúvidas para o pediatra</h3><input class="note" id="q_t" placeholder="Anote para a próxima consulta" aria-label="Dúvida"><button class="btn g" onclick="addQ()">Anotar</button><div id="b_q"></div></div>
+</section>
 <div class="tabs">
  <button class="on" onclick="tab('mamar',this)"><svg class="i"><use href="#bottle"/></svg> Mamadas</button>
  <button onclick="tab('fralda',this)"><svg class="i"><use href="#diaper"/></svg> Fraldas</button>
  <button onclick="tab('rel',this)"><svg class="i"><use href="#chart"/></svg> Relatório</button>
  <button onclick="tab('prev',this)"><svg class="i"><use href="#bell"/></svg> Previsões</button>
+ <button onclick="tab('bebe',this)"><svg class="i"><use href="#baby"/></svg> Bebê</button>
 </div>
 
 <script>
@@ -176,7 +193,7 @@ function importJson(inp){var f=inp.files&&inp.files[0];if(!f)return;var r=new Fi
  r.onload=function(){try{var d=norm(JSON.parse(r.result));if(!d)throw 1;if(confirm('Substituir os dados atuais pelo backup ('+d.feeds.length+' mamadas, '+d.diapers.length+' fraldas)?')){db=d;save();$('feedLimit').value=db.feedLimit||'';$('diaperLimit').value=db.diaperLimit||'';applySettingsUi();render()}}catch(e){alert('Arquivo de backup inválido.')}inp.value=''};r.readAsText(f)}
 function $(i){return document.getElementById(i)}
 function tab(n,b){var s=document.querySelectorAll('section');for(var i=0;i<s.length;i++)s[i].className='';$('s-'+n).className='on';
- var bs=document.querySelectorAll('.tabs button');for(i=0;i<bs.length;i++)bs[i].className='';b.className='on';render()}
+ var bs=document.querySelectorAll('.tabs button');for(i=0;i<bs.length;i++)bs[i].className='';b.className='on';render();if(n==='bebe')renderBaby()}
 function nome(b){return b=='E'?'Esquerdo':'Direito'}
 function pad(n){return n<10?'0'+n:''+n}
 function fmtDur(ms){var s=Math.round(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);s=s%60;return(h?pad(h)+':':'')+pad(m)+':'+pad(s)}
@@ -538,6 +555,7 @@ function mute(){muted=alarmKey();$('muteBtn').hidden=true}
 setInterval(function(){
  var k=alarmKey();if(k!==ringKey){ringKey=k;ringN=0;ringAt=0}
  $('muteBtn').hidden=!k||k===muted;
+ $('muteBtn').textContent='🔕 Silenciar: '+(k.indexOf('d')===0?'fralda':'mamada');
  if(k&&k!==muted&&ringN<6&&Date.now()-ringAt>=20000&&((alertAudio&&alertAudio.state==='running')||vibrationOn)){playAlertSound();vibrateAlert();ringN++;ringAt=Date.now()}
 },1000);
 /* iPhone: religa o áudio a cada toque, toca mesmo no modo silencioso (iOS 16.4+) e mantém a tela acesa */
@@ -550,5 +568,70 @@ document.addEventListener('click',keepAlive);document.addEventListener('visibili
 if(db.feedAlerts===undefined)db.feedAlerts=true;
 applySettingsUi();
 render();setInterval(function(){if(!db.active)render()},60000);
-</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>
+</script><script>
+var AG=[0,1,2,3,4,5,6,7,8,9,10,11,12,15,18,21,24];
+function N(s){return s.split(' ').map(Number)}
+/* OMS: [-2 desvios, mediana, +2 desvios] */
+var OMS={M:{kg:[N('2.5 3.4 4.3 5 5.6 6 6.4 6.7 6.9 7.1 7.4 7.6 7.7 8.3 8.8 9.2 9.7'),N('3.3 4.5 5.6 6.4 7 7.5 7.9 8.3 8.6 8.9 9.2 9.4 9.6 10.3 10.9 11.5 12.2'),N('4.4 5.8 7.1 8 8.7 9.3 9.8 10.3 10.7 11 11.4 11.7 12 12.8 13.7 14.5 15.3')],
+cm:[N('46.1 50.8 54.4 57.3 59.7 61.7 63.3 64.8 66.2 67.5 68.7 69.9 71 74.1 76.9 79.4 81.7'),N('49.9 54.7 58.4 61.4 63.9 65.9 67.6 69.2 70.6 72 73.3 74.5 75.7 79.1 82.3 85.1 87.8'),N('53.7 58.6 62.4 65.5 68 70.1 71.9 73.5 75 76.5 77.9 79.2 80.5 84.2 87.7 90.9 93.9')]},
+F:{kg:[N('2.4 3.2 3.9 4.5 5 5.4 5.7 6 6.3 6.5 6.7 6.9 7 7.6 8.1 8.6 9'),N('3.2 4.2 5.1 5.8 6.4 6.9 7.3 7.6 7.9 8.2 8.5 8.7 8.9 9.6 10.2 10.9 11.5'),N('4.2 5.5 6.6 7.5 8.2 8.8 9.3 9.8 10.2 10.5 10.9 11.2 11.5 12.4 13.2 14 14.8')],
+cm:[N('45.4 49.8 53 55.6 57.8 59.6 61.2 62.7 64 65.3 66.5 67.7 68.9 72 74.9 77.5 80'),N('49.1 53.7 57.1 59.8 62.1 64 65.7 67.3 68.7 70.1 71.5 72.8 74 77.5 80.7 83.7 86.4'),N('52.9 57.6 61.1 64 66.4 68.5 70.3 71.9 73.5 75 76.4 77.8 79.2 83 86.5 89.8 92.9')]}};
+var VAC=[[0,'BCG'],[0,'Hepatite B'],[2,'Penta 1ª'],[2,'Pólio (VIP) 1ª'],[2,'Rotavírus 1ª'],[2,'Pneumocócica 20 1ª'],[3,'Meningocócica C 1ª'],[4,'Penta 2ª'],[4,'Pólio (VIP) 2ª'],[4,'Rotavírus 2ª'],[4,'Pneumocócica 10 2ª'],[5,'Meningocócica C 2ª'],[6,'Penta 3ª'],[6,'Pólio (VIP) 3ª'],[6,'Influenza (1ª vez: 2 doses; depois anual)'],[6,'Covid-19 1ª'],[7,'Covid-19 2ª'],[9,'Covid-19 3ª'],[9,'Febre amarela'],[12,'Pneumocócica 20 reforço'],[12,'Meningocócica ACWY'],[12,'Tríplice viral 1ª'],[15,'DTP reforço'],[15,'Pólio (VIP) reforço'],[15,'Tríplice viral 2ª'],[15,'Varicela 1ª'],[15,'Hepatite A'],[48,'DTP 2º reforço'],[48,'Varicela 2ª'],[48,'Febre amarela reforço']];
+function bb(){var b=db.baby=db.baby||{};b.med=b.med||[];b.vac=b.vac||{};b.q=b.q||[];return b}
+function D(s){var a=s.split('-');return new Date(+a[0],a[1]-1,+a[2])}
+function addM(d,m){var x=new Date(d.getFullYear(),d.getMonth()+m,1);x.setDate(Math.min(d.getDate(),new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x}
+function br(d){return d.toLocaleDateString('pt-BR')}
+function num(id){return parseFloat(String($(id).value).replace(',','.'))||0}
+function ref(kind,days){var b=bb();if(!OMS[b.sexo])return null;
+ var sem=+b.sem||40,m=(days-(sem<37?(40-sem)*7:0))/30.4375;if(m<0||m>24)return null;
+ var i=0;while(i<AG.length-2&&m>AG[i+1])i++;var f=(m-AG[i])/(AG[i+1]-AG[i]);
+ return OMS[b.sexo][kind].map(function(a){return a[i]+(a[i+1]-a[i])*f})}
+function judge(v,r){return v<r[0]?'⚠️ abaixo da faixa: converse com o pediatra':v>r[2]?'acima da faixa: comente com o pediatra':'✅ dentro da faixa'}
+function saveBaby(){var b=bb();['nome','nasc','sexo','sem'].forEach(function(k){b[k]=$('b_'+k).value});b.peso=num('b_peso');b.alt=num('b_alt');save();renderBaby()}
+function addMed(){var b=bb(),m={d:$('m_d').value,kg:num('m_kg'),cm:num('m_cm')};
+ if(!b.nasc||!m.d||!(m.kg||m.cm))return alert('Salve a data de nascimento e informe a data e uma medida.');
+ if(m.d<b.nasc||D(m.d)>new Date())return alert('Confira a data da medida.');
+ if(m.kg>30||m.cm>130)return alert('Confira os valores: peso em kg (ex.: 4,350), altura em cm.');
+ b.med.push(m);b.med.sort(function(x,y){return x.d<y.d?-1:1});['m_kg','m_cm'].forEach(function(i){$(i).value=''});save();renderBaby()}
+function delMed(i){if(confirm('Apagar esta medida?')){bb().med.splice(i,1);save();renderBaby()}}
+function vac(i,on){var v=bb().vac;if(on)v[i]=new Date().toISOString().slice(0,10);else delete v[i];save();renderBaby()}
+function addQ(){var t=$('q_t').value.trim();if(t){bb().q.push(t);$('q_t').value='';save();renderBaby()}}
+function delQ(i){bb().q.splice(i,1);save();renderBaby()}
+function renderBaby(){
+ var b=bb(),now=new Date(),h='';
+ ['nome','nasc','sexo','sem','peso','alt'].forEach(function(k){$('b_'+k).value=b[k]||''});
+ if(!$('m_d').value)$('m_d').value=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+ var born=b.nasc?D(b.nasc):null;
+ if(born){var days=Math.floor((now-born)/864e5),m=0;while(addM(born,m+1)<=now)m++;
+  h='<div class="pred">'+(b.nome?esc(b.nome)+': ':'')+m+(m===1?' mês':' meses')+' e '+Math.floor((now-addM(born,m))/864e5)+' dias</div><small>'+days+' dias de vida · próximo mesversário em '+br(addM(born,m+1))+'</small>'}
+ $('b_idade').innerHTML=h||'<b>Olá, mamãe!</b><br>Preencha os dados do bebê.';
+ if(!renderBaby.ok){renderBaby.ok=1;$('b_dados').open=!born}
+ $('b_chips').innerHTML=[['kg','Peso',' kg',b.peso],['cm','Altura',' cm',b.alt]].map(function(t){var l=b.med.filter(function(x){return x[t[0]]}),v=l.length?l[l.length-1][t[0]]:t[3];return '<div>'+t[1]+'<b>'+(v?String(v).replace('.',',')+t[2]:'–')+'</b></div>'}).join('');
+ var hoje=dayKey(now),dia=db.diapers.filter(function(x){return dayKey(x.time)===hoje});
+ $('b_chips').innerHTML+='<div>Mamadas hoje<b>'+sessions().filter(function(x){return dayKey(x.start)===hoje}).length+'</b></div><div>Fraldas hoje<b>'+dia.length+'</b><small>'+dia.filter(function(x){return x.type!=='coco'}).length+' com xixi · '+dia.filter(function(x){return x.type!=='xixi'}).length+' com cocô</small></div>';
+ var g='';
+ [['kg','Peso','kg',b.peso],['cm','Altura','cm',b.alt]].forEach(function(t){
+  var l=b.med.filter(function(x){return x[t[0]]});if(!born||!l.length)return;
+  var c=l[l.length-1],age=Math.round((D(c.d)-born)/864e5),r=ref(t[0],age);
+  g+='<p><b>'+t[1]+' atual: '+c[t[0]]+' '+t[2]+'</b> ('+br(D(c.d))+')';
+  if(t[3]){var dif=c[t[0]]-t[3];g+='<br>Desde o nascimento: '+(dif>=0?'+':'')+(t[0]==='kg'?Math.round(dif*1000)+' g':dif.toFixed(1)+' cm')}
+  var p=l.length>1?l[l.length-2]:null,pa=p?Math.round((D(p.d)-born)/864e5):0;
+  if(t[0]==='kg'&&p&&age>pa){var r0=ref('kg',pa);g+='<br>Desde a medida anterior: '+Math.round((c.kg-p.kg)*1000/(age-pa))+' g por dia'+(r&&r0?' (mediana da curva: '+Math.round((r[1]-r0[1])*1000/(age-pa))+' g)':'')}
+  if(r)g+='<br>Referência OMS para a idade: '+r[0].toFixed(1)+' a '+r[2].toFixed(1)+' '+t[2]+' (mediana '+r[1].toFixed(1)+')<br>'+judge(c[t[0]],r);
+  else g+='<br><small>Para comparar, informe o sexo (referência até 24 meses).</small>';
+  if(t[0]==='kg'&&b.peso&&c.kg<b.peso&&age<=30)g+='<br><small>Nos primeiros dias é comum perder até 10% do peso. Se perder mais que isso ('+Math.round((1-c.kg/b.peso)*100)+'% agora) ou não recuperar até 2 semanas, procure o pediatra.</small>';
+  g+='</p>'});
+ $('b_cresc').innerHTML=g||'Registre uma medida para ver o ganho.';
+ $('b_med').innerHTML=b.med.map(function(x,i){return '<div class="item"><span>'+br(D(x.d))+'</span><span>'+[x.kg&&x.kg+' kg',x.cm&&x.cm+' cm'].filter(Boolean).join(' · ')+' <button onclick="delMed('+i+')" aria-label="Apagar">✕</button></span></div>'}).reverse().join('');
+ var box=$('b_vac'),open={},groups=[],done=0,first=true;
+ [].forEach.call(box.querySelectorAll?box.querySelectorAll('details'):[],function(x){open[x.dataset.m]=x.open});
+ VAC.forEach(function(v,i){var g=groups[groups.length-1];if(!g||g.m!==v[0])groups.push(g={m:v[0],l:[]});g.l.push(i);if(b.vac[i])done++});
+ box.innerHTML='<small>'+done+' de '+VAC.length+' marcadas</small><div class="bar"><i style="width:'+done/VAC.length*100+'%"></i></div>'+groups.map(function(g){
+  var due=born?addM(born,g.m):null,n=g.l.filter(function(i){return b.vac[i]}).length,full=n===g.l.length;
+  var st=full?'✅':due&&now-due>30*864e5?'⚠️ conferir atraso':due&&now>=due?'💉 na hora':n+'/'+g.l.length;
+  var o=g.m in open?open[g.m]:!full&&first;if(!full)first=false;
+  return '<details data-m="'+g.m+'"'+(o?' open':'')+'><summary>'+(g.m===0?'Ao nascer':g.m===48?'4 anos':g.m+' meses')+' · '+st+(due?' <small>'+br(due)+'</small>':'')+'</summary>'+g.l.map(function(i){return '<p><label><input type="checkbox" onchange="vac('+i+',this.checked)"'+(b.vac[i]?' checked':'')+'> '+VAC[i][1]+'</label>'+(b.vac[i]?' <small>'+br(D(b.vac[i]))+'</small>':'')+'</p>'}).join('')+'</details>'}).join('');
+ $('b_q').innerHTML=b.q.map(function(t,i){return '<div class="item"><span>'+esc(t)+'</span><button onclick="delQ('+i+')">✓ Feito</button></div>'}).join('')}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>
 </body></html>
