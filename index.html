@@ -54,8 +54,39 @@ section:nth-of-type(4) .card{border-top-color:#c4a8f5}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.chips div{background:#fff;color:#6b4c8a;border-radius:16px;padding:10px 2px;font-size:12px}.chips b{display:block;font-size:18px}
 #s-bebe summary{font-weight:800;color:#6b4c8a;cursor:pointer}#s-bebe details details{border-top:1px solid #f0dff2;padding:10px 0}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:10px}.g2 label{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;font-size:13px}.g2 .all{grid-column:1/-1}.g2 .note{width:100%;min-width:0;box-sizing:border-box}
-.bar{height:10px;background:#f0e6fb;border-radius:9px;margin:6px 0}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff8fb8,#b58cff)}
-</style><meta name="apple-mobile-web-app-capable" content="yes">
+#s-bebe .bar{height:10px;background:#f0e6fb;border-radius:9px;margin:6px 0}#s-bebe .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff8fb8,#b58cff)}
+.card{border-top:0;border-radius:24px;box-shadow:0 8px 24px rgba(120,80,160,.11)}
+.note{width:100%;min-width:0;margin:6px 0 12px}summary{padding:2px 0}
+.last{background:linear-gradient(135deg,#fff,#f6edff);border-radius:24px;padding:16px;margin-bottom:16px;text-align:center;box-shadow:0 8px 24px rgba(120,80,160,.11)}
+.last b{display:block;font-size:30px;color:#6b4c8a}
+#idle .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:120px;border-radius:28px}
+#manual summary{font-weight:800;color:#6b4c8a;cursor:pointer}#manual[open] summary{margin-bottom:14px}
+.seg{display:flex;gap:10px;margin:2px 0 14px}.seg label{flex:1;position:relative}.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:14px;border-radius:16px;background:#f3ecfc;font-weight:800;color:#6b4c8a}
+.seg input:checked+span{background:linear-gradient(135deg,#ff8fb8,#b58cff);color:#fff}
+</style><style id="v2">
+[hidden]{display:none!important}
+header{font-size:21px;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 18px}
+.card{border:0;border-radius:22px}
+.last{background:linear-gradient(135deg,#ff8fb8,#b58cff 60%,#74c0ff);color:#fff;text-align:left;padding:18px 20px}
+.last b{color:#fff;font-size:36px;line-height:1.2}.last small{display:block;opacity:.95}
+#idle{background:none;box-shadow:none;padding:0}#idle h3{margin:4px 4px 12px}
+#idle .row{gap:12px}
+.peito{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;border:0;border-radius:26px;padding:30px 8px 16px;background:#fff;font:inherit;color:#6b4c8a;box-shadow:0 8px 22px rgba(120,80,160,.14);transition:transform .15s}
+.peito:active{transform:scale(.96)}
+.peito i{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;font:800 34px/1 inherit;font-size:34px;font-style:normal;font-weight:800;color:#fff}
+.peito b{font-size:19px}.peito span{width:100%;border-radius:14px;padding:11px 0;font-weight:800;font-size:14px;color:#fff}
+.pe i,.pe span{background:linear-gradient(135deg,#8fc1ff,#5a95f5)}.pe i{box-shadow:0 0 0 8px #e6f0ff}
+.pd i,.pd span{background:linear-gradient(135deg,#ffbf6b,#ff9a3c)}.pd i{box-shadow:0 0 0 8px #fff0de}
+.peito em{position:absolute;top:8px;right:8px;font-style:normal;font-size:11px;font-weight:800;background:#fff0f6;color:#e0457b;border-radius:9px;padding:3px 8px;visibility:hidden}
+.peito.sug em{visibility:visible}
+.btn{box-shadow:0 6px 16px rgba(120,80,160,.18)}
+.mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.mini button{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;background:#efe6ff;color:#5a4a78}.rem{padding:10px 0;border-top:1px solid #f0dff2;margin-top:10px}summary{font-weight:800;color:#6b4c8a}
+.chips.z{margin:0 0 16px}.chips.z div{text-align:center;box-shadow:0 4px 14px rgba(120,80,160,.12)}
+#z_g{display:flex;gap:6px;align-items:flex-end;text-align:center;margin:10px 0}#z_g>div{flex:1}#z_g span{display:flex;flex-direction:column;justify-content:flex-end;background:#d9c8ff;border-radius:8px;overflow:hidden}#z_g i{background:#7d5cc9}#z_g small{display:block;font-size:11px;min-height:15px}
+.tabs{gap:0}.tabs button{font-size:11px;padding:9px 0;min-width:0}
+</style>
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mamãe">
 <meta name="theme-color" content="#ff8fb8">
 <link rel="apple-touch-icon" href="icone.png">
@@ -63,6 +94,7 @@ section:nth-of-type(4) .card{border-top-color:#c4a8f5}
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="aL" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 12H8m3-3-3 3 3 3"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
 <symbol id="baby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9 15q3 2 6 0M12 3q3 1 1 3"/></symbol>
 <symbol id="aR" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12h7m-3-3 3 3-3 3"/></symbol>
 <symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h14m-4-4 4 4-4 4M20 16H6m4-4-4 4 4 4"/></symbol>
@@ -84,9 +116,11 @@ section:nth-of-type(4) .card{border-top-color:#c4a8f5}
 
 <section id="s-mamar" class="on">
  <div class="card" id="feedAlertBox" role="status" hidden>Chegou o horário estimado da próxima mamada. <button class="btn g" onclick="dismissFeedAlert()">Dispensar aviso</button></div>
+ <div class="card" id="bkp" hidden>💾 Faz mais de 7 dias sem backup. <div class="mini"><button onclick="exportJson()">Baixar agora</button><button onclick="db.bkpDepois=Date.now()+864e5;save();avisoBkp()">Depois</button></div></div>
+ <div class="last" id="lastFeed"></div>
  <div class="card" id="idle">
   <h3>Iniciar mamada</h3>
-  <div class="row"><button class="btn e" onclick="startFeed('E')"><svg class="i"><use href="#aL"/></svg> Peito Esquerdo</button><button class="btn d" onclick="startFeed('D')">Peito Direito <svg class="i"><use href="#aR"/></svg></button></div>
+  <div class="row"><button class="peito pe" id="peitoE" onclick="startFeed('E')"><em>Sugerido</em><i>E</i><b>Esquerdo</b><span>▶ Iniciar</span></button><button class="peito pd" id="peitoD" onclick="startFeed('D')"><em>Sugerido</em><i>D</i><b>Direito</b><span>▶ Iniciar</span></button></div>
  </div>
  <div class="card" id="running" style="display:none">
   <div class="c2">Mamando no peito <b id="rb"></b></div>
@@ -95,6 +129,13 @@ section:nth-of-type(4) .card{border-top-color:#c4a8f5}
   <div class="row"><button class="btn g" onclick="switchBreast()"><svg class="i"><use href="#swap"/></svg> Trocar de peito</button><button class="btn s" onclick="stopFeed()"><svg class="i"><use href="#stop"/></svg> Finalizar</button></div>
   <p class="c2"><small>O tempo continua contando mesmo com a tela bloqueada.</small></p>
  </div>
+ <details class="card" id="manual" ontoggle="if(this.open)$('h_quando').value=local(Date.now()-900000)"><summary>✏️ Esqueci de marcar</summary>
+  <label for="h_quando">Começou quando?</label><input class="note" type="datetime-local" id="h_quando">
+  <div class="seg"><label><input type="radio" name="h_p" value="E"><span>Esquerdo</span></label><label><input type="radio" name="h_p" value="D"><span>Direito</span></label></div>
+  <label for="h_min">Duração (minutos)</label><input class="note" id="h_min" inputmode="numeric" value="15">
+  <input class="note" id="h_obs" placeholder="Observação (opcional)" aria-label="Observação">
+  <button class="btn s" onclick="addManual()">Salvar mamada</button><p class="c2" id="h_msg" role="status"></p>
+ </details>
  <div class="card"><h3>Últimas mamadas</h3><div id="listFeed"></div></div>
 </section>
 
@@ -104,9 +145,18 @@ section:nth-of-type(4) .card{border-top-color:#c4a8f5}
   <textarea id="noteDia" class="note" rows="2" placeholder="Observações (opcional): cor, consistência, assadura..."></textarea>
   <div class="row"><button class="btn x" onclick="addDiaper('xixi')"><svg class="i"><use href="#drop"/></svg> Xixi</button><button class="btn c" onclick="addDiaper('coco')"><svg class="i"><use href="#poop"/></svg> Cocô</button><button class="btn b" onclick="addDiaper('ambos')"><svg class="i"><use href="#both"/></svg> Ambos</button></div>
  </div>
+ <details class="card" ontoggle="abreFralda(this)"><summary>✏️ Esqueci de marcar</summary><label>Quando foi a troca?<input class="note" type="datetime-local" id="fm_t"></label><div class="seg"><label><input type="radio" name="fm_k" value="xixi"><span>Xixi</span></label><label><input type="radio" name="fm_k" value="coco"><span>Cocô</span></label><label><input type="radio" name="fm_k" value="ambos"><span>Os dois</span></label></div><input class="note" id="fm_o" placeholder="Observação (opcional)" aria-label="Observação"><button class="btn s" onclick="addFralda()">Salvar troca</button><p class="c2" id="fm_msg" role="status"></p></details>
  <div class="card"><h3>Últimas trocas</h3><div id="listDia"></div></div>
 </section>
 
+<section id="s-sono">
+ <div class="last" id="z_hero"></div>
+ <div class="card"><p id="sonoInfo" class="c2"></p><button class="btn b" id="sonoBtn" onclick="toggleSleep()"></button></div>
+ <div class="chips z" id="z_q"></div>
+ <div class="card"><h3>📊 Últimos 7 dias (horas)</h3><div id="z_g"></div><small>Roxo escuro: noite (19h às 7h). Claro: dia.</small></div>
+ <details class="card" ontoggle="abreSono(this)"><summary>✏️ Esqueci de marcar</summary><label>Dormiu<input class="note" type="datetime-local" id="z_i"></label><label>Acordou<input class="note" type="datetime-local" id="z_f"></label><button class="btn b" onclick="addSono()">Salvar sono</button><p class="c2" id="z_msg" role="status"></p></details>
+ <div class="card"><h3>😴 Sonos registrados</h3><div id="z_l"></div><small>Para editar ou apagar, use “Corrigir registros” no Relatório.</small></div>
+</section>
 <section id="s-rel">
  <div class="card"><h3>Período</h3>
   <div class="row"><button class="btn g" onclick="setRange(1)">24h</button><button class="btn g" onclick="setRange(7)">7 dias</button><button class="btn g" onclick="setRange(30)">30 dias</button></div></div>
@@ -126,6 +176,8 @@ section:nth-of-type(4) .card{border-top-color:#c4a8f5}
   <button class="btn g" onclick="exportJson()">Baixar backup</button>
   <label class="btn g" style="margin-top:8px;cursor:pointer">Restaurar backup<input type="file" accept=".json,application/json" style="display:none" onchange="importJson(this)"></label>
   <button class="btn g" style="margin-top:8px" onclick="exportCsv()"><svg class="i"><use href="#dl"/></svg> Exportar CSV</button> <button class="btn g" style="margin-top:8px" onclick="clearAll()"><svg class="i"><use href="#trash"/></svg> Apagar tudo</button></div>
+<div class="card"><h3>🩺 Resumo para o pediatra</h3><button class="btn s" onclick="enviar()">Gerar e compartilhar</button><p id="rs" style="white-space:pre-wrap" hidden></p></div>
+<details class="card"><summary>✏️ Corrigir registros (7 dias)</summary><div id="c_l"></div></details>
 </section>
 
 <div style="position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px;z-index:2;display:grid;gap:6px;pointer-events:none">
@@ -160,10 +212,12 @@ section:nth-of-type(4) .card{border-top-color:#c4a8f5}
 <details class="card" id="b_nova"><summary>⚖️ Nova medida</summary><div class="g2"><label class="all">Data<input class="note" id="m_d" type="date" ></label><label class="">Peso (kg)<input class="note" id="m_kg" type="text" inputmode="decimal"></label><label class="">Altura (cm)<input class="note" id="m_cm" type="text" inputmode="decimal"></label></div><button class="btn g" onclick="addMed()">Registrar medida</button><div id="b_med"></div></details>
 <div class="card"><h3>💉 Vacinas</h3><div id="b_vac"></div><p class="c2"><small>Calendário do SUS 2026. Confirme na caderneta e no posto.</small></p></div>
 <div class="card"><h3>🩺 Dúvidas para o pediatra</h3><input class="note" id="q_t" placeholder="Anote para a próxima consulta" aria-label="Dúvida"><button class="btn g" onclick="addQ()">Anotar</button><div id="b_q"></div></div>
+<div class="card"><h3>💊 Remédios e vitaminas</h3><small>Anote só o que o pediatra indicou.</small><input class="note" id="r_n" placeholder="Nome" aria-label="Nome"><input class="note" id="r_d" placeholder="Dose e horário receitados" aria-label="Dose"><button class="btn g" onclick="addRem()">Adicionar</button><div id="r_l"></div></div>
 </section>
 <div class="tabs">
  <button class="on" onclick="tab('mamar',this)"><svg class="i"><use href="#bottle"/></svg> Mamadas</button>
  <button onclick="tab('fralda',this)"><svg class="i"><use href="#diaper"/></svg> Fraldas</button>
+ <button onclick="tab('sono',this)"><svg class="i"><use href="#moon"/></svg> Sono</button>
  <button onclick="tab('rel',this)"><svg class="i"><use href="#chart"/></svg> Relatório</button>
  <button onclick="tab('prev',this)"><svg class="i"><use href="#bell"/></svg> Previsões</button>
  <button onclick="tab('bebe',this)"><svg class="i"><use href="#baby"/></svg> Bebê</button>
@@ -356,12 +410,13 @@ function dismissFeedAlert(){db.dismissedFeed=estimatedFeed();$('feedAlertBox').h
 var alertAudio=null;
 function playAlertSound(){
  if(!alertAudio||alertAudio.state!=='running')return;
- var now=alertAudio.currentTime;
- [880,1175,880,1175,880,1175].forEach(function(hz,i){
-  var tone=alertAudio.createOscillator(),gain=alertAudio.createGain(),t=now+i*.21;
-  tone.frequency.value=hz;tone.connect(gain);gain.connect(alertAudio.destination);
-  gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(.7,t+.025);gain.gain.exponentialRampToValueAtTime(.001,t+.17);
-  tone.start(t);tone.stop(t+.18);
+ var out=alertAudio.createDynamicsCompressor(),now=alertAudio.currentTime;out.connect(alertAudio.destination);
+ /* três repetições de um toque agudo: onda quadrada soa bem mais alta que a senoidal */
+ for(var r=0;r<3;r++)[1568,1976,2349,3136,2349,3136].forEach(function(hz,i){
+  var tone=alertAudio.createOscillator(),gain=alertAudio.createGain(),t=now+r*1.1+i*.14;
+  tone.type='square';tone.frequency.value=hz;tone.connect(gain);gain.connect(out);
+  gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(1,t+.015);gain.gain.setValueAtTime(1,t+.11);gain.gain.exponentialRampToValueAtTime(.001,t+.135);
+  tone.start(t);tone.stop(t+.14);
  });
 }
 var vibrationOn=false;
@@ -548,7 +603,7 @@ function renderHist(){
   rows.sort(function(a,b){return a[0]-b[0]});
   h+='<details data-k="'+k+'"'+(open[k]?' open':'')+'><summary class="item"><span><b>'+pad(a.getDate())+'/'+pad(a.getMonth()+1)+'</b></span><span>'+nm+' mamadas ('+fmtMin(tt)+') · '+d.length+' fraldas</span></summary>'+(rows.map(function(r){return '<div class="obs">'+fmtTime(r[0])+' · '+r[1]+(r[2]?' · '+esc(r[2]):'')+'</div>'}).join('')||'<div class="obs">Sem registros.</div>')+'</details>'}
  el.innerHTML=h}
-/* alarme: repete a cada 20 s (até 6 vezes) enquanto houver aviso na tela */
+/* alarme: repete a cada 8 s (até 15 vezes) enquanto houver aviso na tela */
 var ringKey='',ringN=0,ringAt=0,muted='',wake=null;
 function alarmKey(){var k='';if(!$('feedAlertBox').hidden)k+='p'+db.notifiedFeed;if(!$('feedGapAlert').hidden)k+='g'+sessionStarts().pop();if(!$('diaperAlert').hidden)k+='d'+diaperInfo().last;return k}
 function mute(){muted=alarmKey();$('muteBtn').hidden=true}
@@ -556,7 +611,7 @@ setInterval(function(){
  var k=alarmKey();if(k!==ringKey){ringKey=k;ringN=0;ringAt=0}
  $('muteBtn').hidden=!k||k===muted;
  $('muteBtn').textContent='🔕 Silenciar: '+(k.indexOf('d')===0?'fralda':'mamada');
- if(k&&k!==muted&&ringN<6&&Date.now()-ringAt>=20000&&((alertAudio&&alertAudio.state==='running')||vibrationOn)){playAlertSound();vibrateAlert();ringN++;ringAt=Date.now()}
+ if(k&&k!==muted&&ringN<15&&Date.now()-ringAt>=8000&&((alertAudio&&alertAudio.state==='running')||vibrationOn)){playAlertSound();vibrateAlert();ringN++;ringAt=Date.now()}
 },1000);
 /* iPhone: religa o áudio a cada toque, toca mesmo no modo silencioso (iOS 16.4+) e mantém a tela acesa */
 function keepAlive(){
@@ -566,8 +621,24 @@ function keepAlive(){
  if(navigator.wakeLock&&!document.hidden&&(!wake||wake.released))navigator.wakeLock.request('screen').then(function(w){wake=w},function(){})}
 document.addEventListener('click',keepAlive);document.addEventListener('visibilitychange',keepAlive);
 if(db.feedAlerts===undefined)db.feedAlerts=true;
+function local(t){var d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+function addManual(){
+ var t=new Date($('h_quando').value).getTime(),m=parseInt($('h_min').value,10),p=document.querySelector('input[name=h_p]:checked'),msg=$('h_msg');
+ if(!t||!p){msg.textContent='Informe o horário e o peito.';return}
+ if(!(m>=1&&m<=120)){msg.textContent='A duração deve ser de 1 a 120 minutos.';return}
+ var fim=t+m*60000;
+ if(fim>Date.now()){msg.textContent='Esse horário termina no futuro. Confira.';return}
+ if(db.feeds.some(function(x){return t<x.end&&fim>x.start})||(db.active&&fim>db.active.start)){msg.textContent='Já existe uma mamada nesse horário.';return}
+ var f={breast:p.value,start:t,end:fim},o=$('h_obs').value.trim();if(o)f.note=o;
+ db.feeds.push(f);db.feeds.sort(function(a,b){return a.start-b.start});save();render();lastFeed();
+ $('h_obs').value='';p.checked=false;msg.textContent='Mamada salva: '+fmtTime(t)+'.'}
+function lastFeed(){
+ var el=$('lastFeed'),f=db.feeds.reduce(function(a,x){return !a||x.start>a.start?x:a},null);el.hidden=!!db.active;
+ $('peitoE').classList.toggle('sug',!!f&&f.breast==='D');$('peitoD').classList.toggle('sug',!!f&&f.breast==='E');
+ el.innerHTML=f?'Última mamada começou há<b>'+fmtMin(Date.now()-f.start)+'</b><small>às '+fmtTime(f.start)+' · peito '+nome(f.breast)+'</small>':'Toque em um peito para começar 💕'}
+setInterval(lastFeed,1000);
 applySettingsUi();
-render();setInterval(function(){if(!db.active)render()},60000);
+render();lastFeed();setInterval(function(){if(!db.active)render()},60000);
 </script><script>
 var AG=[0,1,2,3,4,5,6,7,8,9,10,11,12,15,18,21,24];
 function N(s){return s.split(' ').map(Number)}
@@ -632,6 +703,89 @@ function renderBaby(){
   var o=g.m in open?open[g.m]:!full&&first;if(!full)first=false;
   return '<details data-m="'+g.m+'"'+(o?' open':'')+'><summary>'+(g.m===0?'Ao nascer':g.m===48?'4 anos':g.m+' meses')+' · '+st+(due?' <small>'+br(due)+'</small>':'')+'</summary>'+g.l.map(function(i){return '<p><label><input type="checkbox" onchange="vac('+i+',this.checked)"'+(b.vac[i]?' checked':'')+'> '+VAC[i][1]+'</label>'+(b.vac[i]?' <small>'+br(D(b.vac[i]))+'</small>':'')+'</p>'}).join('')+'</details>'}).join('');
  $('b_q').innerHTML=b.q.map(function(t,i){return '<div class="item"><span>'+esc(t)+'</span><button onclick="delQ('+i+')">✓ Feito</button></div>'}).join('')}
+</script>
+<script>
+function ex(){db.sleep=db.sleep||[];db.meds=db.meds||[];return db}
+function hojeIni(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime()}
+function toggleSleep(){ex();var n=Date.now();if(db.sleepStart){var d=n-db.sleepStart;if(d>=60000&&(d<50400000||confirm('O sono está contando há '+fmtMin(d)+'. Salvar assim mesmo?')))db.sleep.push({start:db.sleepStart,end:n});db.sleepStart=0}else db.sleepStart=n;save();sono()}
+function sono(){ex();var h=hojeIni(),n=Date.now(),a=db.sleepStart,t=db.sleep.concat(a?[{start:a,end:n}]:[]).reduce(function(s,x){return s+Math.max(0,x.end-Math.max(x.start,h))},0);
+ $('sonoInfo').textContent=(a?'Dormindo há '+fmtMin(n-a)+' · ':'')+'Hoje: '+fmtMin(t)+' de sono';
+ $('sonoBtn').textContent=a?'☀️ Acordou':'🌙 Dormiu'}
+function addRem(){ex();var n=$('r_n').value.trim();if(!n)return;db.meds.push({nome:n,dose:$('r_d').value.trim(),dados:[]});$('r_n').value=$('r_d').value='';save();rems()}
+function darRem(i){var m=db.meds[i],u=m.dados[m.dados.length-1];if(u&&u>=hojeIni()&&!confirm(m.nome+' já foi marcado hoje às '+fmtTime(u)+'. Marcar outra dose?'))return;m.dados.push(Date.now());m.dados=m.dados.slice(-60);save();rems()}
+function undoRem(i){if(confirm('Desfazer a última marcação?')){db.meds[i].dados.pop();save();rems()}}
+function delRem(i){if(confirm('Apagar este item?')){db.meds.splice(i,1);save();rems()}}
+function rems(){ex();$('r_l').innerHTML=db.meds.map(function(m,i){var h=m.dados.filter(function(t){return t>=hojeIni()});
+ return '<div class="rem"><b>'+esc(m.nome)+'</b> <small>'+esc(m.dose)+'</small><br><small>'+(h.length?'✅ Hoje às '+h.map(fmtTime).join(', '):'Ainda não marcado hoje')+'</small><div class="mini"><button onclick="darRem('+i+')">Dei agora</button>'+(h.length?'<button onclick="undoRem('+i+')">Desfazer</button>':'')+'<button onclick="delRem('+i+')">Apagar</button></div></div>'}).join('')}
+var EL=[],ED=null,TIPO={xixi:'Xixi',coco:'Cocô',ambos:'Xixi e cocô'};
+function corr(){ex();var min=hojeIni()-6*864e5;EL=[];
+ db.feeds.forEach(function(x){EL.push({o:x,l:'feeds',t:x.start})});db.diapers.forEach(function(x){EL.push({o:x,l:'diapers',t:x.time})});db.sleep.forEach(function(x){EL.push({o:x,l:'sleep',t:x.start})});
+ EL=EL.filter(function(e){return e.t>=min}).sort(function(a,b){return b.t-a.t});
+ $('c_l').innerHTML=EL.map(function(e,i){var o=e.o,d=new Date(e.t),txt=e.l==='feeds'?'Mamada '+nome(o.breast)+' · '+fmtMin(o.end-o.start):e.l==='sleep'?'Sono · '+fmtMin(o.end-o.start):'Fralda · '+TIPO[o.type];
+  var h='<div class="item"><span>'+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+fmtTime(e.t)+' · '+txt+'</span><button onclick="ED='+(ED===i?'null':i)+';corr()" aria-label="Editar">✏️</button></div>';
+  if(ED!==i)return h;
+  h+='<label>Horário<input class="note" type="datetime-local" id="c_t" value="'+local(e.t)+'"></label>';
+  if(e.l!=='sleep'){var op=e.l==='feeds'?{E:'Esquerdo',D:'Direito'}:TIPO,at=e.l==='feeds'?o.breast:o.type;h+='<select class="note" id="c_k" aria-label="Tipo">'+Object.keys(op).map(function(k){return '<option value="'+k+'"'+(k===at?' selected':'')+'>'+op[k]+'</option>'}).join('')+'</select>'}
+  if(e.l!=='diapers')h+='<label>Minutos<input class="note" id="c_m" inputmode="numeric" value="'+Math.max(1,Math.round((o.end-o.start)/60000))+'"></label>';
+  return h+'<div class="mini"><button onclick="salvaEd()">Salvar</button><button onclick="apagaEd()">Apagar registro</button></div>'}).join('')||'<small>Sem registros nos últimos 7 dias.</small>'}
+function salvaEd(){var e=EL[ED],o=e.o,t=new Date($('c_t').value).getTime(),m=e.l==='diapers'?0:parseInt($('c_m').value,10),fim=t+m*60000;
+ if(!t||fim>Date.now()+60000||(e.l!=='diapers'&&!(m>=1&&m<=(e.l==='sleep'?1440:120))))return alert('Confira o horário e os minutos.');
+ if(e.l==='feeds'&&db.feeds.some(function(x){return x!==o&&t<x.end&&fim>x.start}))return alert('Já existe uma mamada nesse horário.');
+ if(e.l==='diapers'){o.time=t;o.type=$('c_k').value}else{o.start=t;o.end=fim;if(e.l==='feeds')o.breast=$('c_k').value}
+ db[e.l].sort(function(a,b){return(a.start||a.time)-(b.start||b.time)});ED=null;save();render()}
+function apagaEd(){var e=EL[ED];if(!confirm('Apagar este registro?'))return;db[e.l].splice(db[e.l].indexOf(e.o),1);ED=null;save();render()}
+function resumo(){ex();var h=hojeIni(),ini=h-7*864e5,dias={};
+ function dentro(t){return t>=ini&&t<h}
+ var f=sessions().filter(function(x){return dentro(x.start)}),d=db.diapers.filter(function(x){return dentro(x.time)}),s=db.sleep.filter(function(x){return dentro(x.start)});
+ f.concat(s).forEach(function(x){dias[dayKey(x.start)]=1});d.forEach(function(x){dias[dayKey(x.time)]=1});
+ var n=Object.keys(dias).length,b=db.baby||{},med=b.med||[],r=['Resumo'+(b.nome?' de '+b.nome:'')+' (até '+new Date().toLocaleDateString('pt-BR')+')'];
+ function m(v){return (v/n).toFixed(1).replace('.',',')}
+ if(n){r.push('Médias por dia ('+n+' dias com registro, sem contar hoje):');
+  if(f.length)r.push('Mamadas: '+m(f.length)+' · duração média '+fmtMin(f.reduce(function(a,x){return a+x.dur},0)/f.length));
+  if(d.length)r.push('Fraldas: '+m(d.length)+' · com xixi '+m(d.filter(function(x){return x.type!=='coco'}).length)+' · com cocô '+m(d.filter(function(x){return x.type!=='xixi'}).length));
+  if(s.length)r.push('Sono registrado: '+fmtMin(s.reduce(function(a,x){return a+x.end-x.start},0)/n))}
+ else r.push('Ainda não há um dia completo de registros.');
+ [['kg','Peso','kg',b.peso],['cm','Altura','cm',b.alt]].forEach(function(k){var l=med.filter(function(x){return x[k[0]]}),u=l[l.length-1];if(u)r.push(k[1]+': '+u[k[0]]+' '+k[2]+' em '+u.d.split('-').reverse().join('/')+(k[3]?' (ao nascer '+k[3]+' '+k[2]+')':''))});
+ if(db.meds.length)r.push('Remédios/vitaminas: '+db.meds.map(function(x){return x.nome+(x.dose?' ('+x.dose+')':'')}).join(', '));
+ if((b.q||[]).length)r.push('Dúvidas:\n- '+b.q.join('\n- '));
+ return r.join('\n')}
+function enviar(){var t=resumo();$('rs').textContent=t;$('rs').hidden=false;if(navigator.share)navigator.share({text:t}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(t))}
+function avisoBkp(){var n=Date.now(),w=7*864e5,velho=db.feeds.some(function(x){return n-x.start>w})||db.diapers.some(function(x){return n-x.time>w});
+ $('bkp').hidden=!(velho&&n-(db.lastBackup||0)>w&&n>(db.bkpDepois||0))}
+var exp0=exportJson;exportJson=function(){db.lastBackup=Date.now();save();exp0();avisoBkp()};
+var ren0=render;render=function(){ren0();sono();rems();avisoBkp();if(ED===null)corr()};
+setInterval(function(){sono()},30000);render();
+</script>
+<script>
+function addSono(){ex();var t=new Date($('z_i').value).getTime(),f=new Date($('z_f').value).getTime(),m=$('z_msg');
+ if(!t||!f||f<=t||f-t>864e5||f>Date.now()+60000){m.textContent='Confira: o fim precisa ser depois do início e não pode estar no futuro.';return}
+ if(db.sleep.some(function(x){return t<x.end&&f>x.start})||(db.sleepStart&&f>db.sleepStart)){m.textContent='Já existe sono nesse horário.';return}
+ db.sleep.push({start:t,end:f});db.sleep.sort(function(a,b){return a.start-b.start});save();render();m.textContent='Sono salvo: '+fmtMin(f-t)+'.'}
+function abreSono(d){if(d.open){$('z_i').value=local(Date.now()-36e5);$('z_f').value=local(Date.now())}}
+function sonoRel(){
+ var n=Date.now(),a=db.sleepStart,all=db.sleep.concat(a?[{start:a,end:n}]:[]),hj=new Date(hojeIni()),dias=[];
+ function soma(i,f){return all.reduce(function(s,x){return s+Math.max(0,Math.min(x.end,f)-Math.max(x.start,i))},0)}
+ for(var k=6;k>=0;k--){var i=new Date(hj.getFullYear(),hj.getMonth(),hj.getDate()-k),f=new Date(hj.getFullYear(),hj.getMonth(),hj.getDate()-k+1),noite=soma(+i,new Date(i).setHours(7))+soma(new Date(i).setHours(19),+f);
+  dias.push({d:i,t:soma(+i,+f),n:noite,q:all.filter(function(x){return x.start>=i&&x.start<f}).length})}
+ var ult=db.sleep[db.sleep.length-1],h=dias[6];
+ $('z_hero').innerHTML=a?'Dormindo há<b>'+fmtMin(n-a)+'</b><small>desde '+fmtTime(a)+'</small>':ult?'Acordado há<b>'+fmtMin(n-ult.end)+'</b><small>último sono: '+fmtMin(ult.end-ult.start)+', até '+fmtTime(ult.end)+'</small>':'Toque em “Dormiu” para começar 🌙';
+ var comp=dias.slice(0,6).filter(function(x){return x.t}),semana=all.filter(function(x){return x.end>n-7*864e5}),maior=semana.reduce(function(m,x){return Math.max(m,x.end-x.start)},0);
+ function q(l,v){return '<div>'+l+'<b>'+v+'</b></div>'}
+ $('z_q').innerHTML=q('Hoje',fmtMin(h.t))+q('Sonos hoje',h.q)+q('Média por dia',comp.length?fmtMin(comp.reduce(function(s,x){return s+x.t},0)/comp.length):'–')+q('Maior sono (7 dias)',maior?fmtMin(maior):'–');
+ var max=Math.max.apply(null,dias.map(function(x){return x.t}).concat(36e5));
+ $('z_g').innerHTML=dias.map(function(x){return '<div><small>'+(x.t?(x.t/36e5).toFixed(1).replace('.',','):'')+'</small><span style="height:'+x.t/max*100+'px"><i style="height:'+(x.t?x.n/x.t*100:0)+'%"></i></span><small>'+pad(x.d.getDate())+'/'+pad(x.d.getMonth()+1)+'</small></div>'}).join('');
+ $('z_l').innerHTML=db.sleep.filter(function(x){return x.end>n-7*864e5}).reverse().map(function(x){var d=new Date(x.start);return '<div class="item"><span>'+pad(d.getDate())+'/'+pad(d.getMonth()+1)+' · '+fmtTime(x.start)+' às '+fmtTime(x.end)+'</span><b>'+fmtMin(x.end-x.start)+'</b></div>'}).join('')||'<small>Nenhum sono registrado ainda.</small>'}
+var sono0=sono;sono=function(){sono0();sonoRel()};sono();
+</script>
+<script>
+function abreFralda(d){if(d.open){$('fm_t').value=local(Date.now()-9e5);$('fm_msg').textContent=''}}
+function addFralda(){var t=new Date($('fm_t').value).getTime(),k=document.querySelector('input[name=fm_k]:checked'),m=$('fm_msg');
+ if(!t||!k){m.textContent='Informe o horário e o tipo.';return}
+ if(t>Date.now()+60000){m.textContent='Esse horário está no futuro. Confira.';return}
+ if(db.diapers.some(function(x){return Math.abs(x.time-t)<60000})){m.textContent='Já existe uma fralda nesse horário.';return}
+ var f={type:k.value,time:t},o=$('fm_o').value.trim();if(o)f.note=o;
+ db.diapers.push(f);db.diapers.sort(function(a,b){return a.time-b.time});save();render();
+ $('fm_o').value='';k.checked=false;m.textContent='Fralda salva: '+fmtTime(t)+'.'}
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>
 </body></html>
