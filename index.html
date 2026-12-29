@@ -85,6 +85,10 @@ header{font-size:21px;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 18p
 .chips.z{margin:0 0 16px}.chips.z div{text-align:center;box-shadow:0 4px 14px rgba(120,80,160,.12)}
 #z_g{display:flex;gap:6px;align-items:flex-end;text-align:center;margin:10px 0}#z_g>div{flex:1}#z_g span{display:flex;flex-direction:column;justify-content:flex-end;background:#d9c8ff;border-radius:8px;overflow:hidden}#z_g i{background:#7d5cc9}#z_g small{display:block;font-size:11px;min-height:15px}
 .tabs{gap:0}.tabs button{font-size:11px;padding:9px 0;min-width:0}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.gal>small{grid-column:1/-1}.gal.fila{display:flex;overflow-x:auto}.fila button{flex:0 0 130px}
+.gal button{border:0;background:#faf3ff;border-radius:16px;padding:6px;font:inherit;color:#6b4c8a;text-align:left;min-width:0}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}.gal b,.gal small{display:block;font-size:12px}
+#gv{position:fixed;inset:0;z-index:50;background:#2a1f3d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}#gv img{max-width:100%;max-height:65vh;border-radius:18px}
+.bk{border-radius:12px;padding:10px 14px;font-weight:800;background:#efe6ff;color:#5a4a78}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mamãe">
@@ -207,6 +211,9 @@ header{font-size:21px;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 18p
 
 <section id="s-bebe">
 <div class="hero"><div class="face">👶</div><div id="b_idade"></div><div id="b_chips" class="chips"></div></div>
+<div class="card"><h3>📸 Galeria do bebê</h3><h4>Mês a mês</h4><div class="gal fila" id="g_mes"></div><h4>Primeiras vezes e momentos</h4><div class="gal" id="g_mom"></div></div>
+<details class="card"><summary>➕ Guardar um momento</summary><label>Foto<input class="note" type="file" accept="image/*" id="g_f"></label><label>O que é<select class="note" id="g_t"><option>Mesversário</option><option>Primeiro sorriso</option><option>Primeiro banho</option><option>Primeiro dentinho</option><option>Rolou sozinho</option><option>Sentou</option><option>Primeiros passos</option><option>Momento especial</option></select></label><label>Data da foto<input class="note" type="date" id="g_d"></label><input class="note" id="g_x" placeholder="Uma frase para lembrar (opcional)" aria-label="Frase"><button class="btn s" onclick="gsalvar()">Salvar momento</button><p class="c2" id="g_msg" role="status"></p>
+<div class="mini"><button onclick="gexp()">Backup das fotos</button><label class="bk">Restaurar fotos<input type="file" accept=".json,application/json" hidden onchange="gimp(this)"></label></div></details>
 <details class="card" id="b_dados"><summary>📝 Dados do bebê</summary><div class="g2"><label class="all">Nome<input class="note" id="b_nome" type="text" ></label><label class="all">Nascimento<input class="note" id="b_nasc" type="date" ></label><label>Sexo<select class="note" id="b_sexo"><option value="">Escolha</option><option value="F">Menina</option><option value="M">Menino</option></select></label><label class="">Semanas de gestação<input class="note" id="b_sem" type="text" inputmode="decimal"></label><label class="">Peso ao nascer (kg)<input class="note" id="b_peso" type="text" inputmode="decimal"></label><label class="">Altura ao nascer (cm)<input class="note" id="b_alt" type="text" inputmode="decimal"></label></div><button class="btn g" onclick="saveBaby()">Salvar dados</button></details>
 <div class="card"><h3>📈 Crescimento</h3><div id="b_cresc"></div><p class="c2"><small>A faixa da OMS é uma referência. O pediatra avalia a curva ao longo do tempo.</small></p></div>
 <details class="card" id="b_nova"><summary>⚖️ Nova medida</summary><div class="g2"><label class="all">Data<input class="note" id="m_d" type="date" ></label><label class="">Peso (kg)<input class="note" id="m_kg" type="text" inputmode="decimal"></label><label class="">Altura (cm)<input class="note" id="m_cm" type="text" inputmode="decimal"></label></div><button class="btn g" onclick="addMed()">Registrar medida</button><div id="b_med"></div></details>
@@ -214,6 +221,7 @@ header{font-size:21px;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 18p
 <div class="card"><h3>🩺 Dúvidas para o pediatra</h3><input class="note" id="q_t" placeholder="Anote para a próxima consulta" aria-label="Dúvida"><button class="btn g" onclick="addQ()">Anotar</button><div id="b_q"></div></div>
 <div class="card"><h3>💊 Remédios e vitaminas</h3><small>Anote só o que o pediatra indicou.</small><input class="note" id="r_n" placeholder="Nome" aria-label="Nome"><input class="note" id="r_d" placeholder="Dose e horário receitados" aria-label="Dose"><button class="btn g" onclick="addRem()">Adicionar</button><div id="r_l"></div></div>
 </section>
+<div id="gv" hidden><img id="gv_i" alt="Foto do bebê"><div id="gv_t"></div><div class="mini"><button onclick="$('gv').hidden=true">Fechar</button><button onclick="gapagar()">Apagar</button></div></div>
 <div class="tabs">
  <button class="on" onclick="tab('mamar',this)"><svg class="i"><use href="#bottle"/></svg> Mamadas</button>
  <button onclick="tab('fralda',this)"><svg class="i"><use href="#diaper"/></svg> Fraldas</button>
@@ -786,6 +794,33 @@ function addFralda(){var t=new Date($('fm_t').value).getTime(),k=document.queryS
  var f={type:k.value,time:t},o=$('fm_o').value.trim();if(o)f.note=o;
  db.diapers.push(f);db.diapers.sort(function(a,b){return a.time-b.time});save();render();
  $('fm_o').value='';k.checked=false;m.textContent='Fralda salva: '+fmtTime(t)+'.'}
+</script>
+<script>
+var GL=[],GDB=null;
+function gdb(ok){if(GDB)return ok(GDB);if(!window.indexedDB)return gmsg('Este navegador não permite guardar fotos.');
+ var r=indexedDB.open('mamae-galeria',1);r.onupgradeneeded=function(){r.result.createObjectStore('f',{keyPath:'id'})};
+ r.onsuccess=function(){GDB=r.result;ok(GDB)};r.onerror=function(){gmsg('Não foi possível abrir a galeria.')}}
+function gmsg(t){$('g_msg').textContent=t}
+function gler(){gdb(function(d){var q=d.transaction('f').objectStore('f').getAll();q.onsuccess=function(){GL=q.result.sort(function(a,b){return a.date<b.date?-1:1});gver()}})}
+function ggravar(f,ok){gdb(function(d){var t=d.transaction('f','readwrite');f(t.objectStore('f'));t.oncomplete=ok;t.onerror=t.onabort=function(){gmsg('Não foi possível salvar. O celular pode estar sem espaço.')}})}
+function reduz(file,ok){var u=URL.createObjectURL(file),i=new Image();i.onload=function(){var k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};i.onerror=function(){URL.revokeObjectURL(u);gmsg('Não consegui ler essa foto.')};i.src=u}
+function gsalvar(){var file=$('g_f').files[0],date=$('g_d').value,tit=$('g_t').value;
+ if(!file||!date)return gmsg('Escolha a foto e a data.');
+ gmsg('Salvando…');reduz(file,function(img){ggravar(function(s){s.put({id:Date.now(),title:tit,date:date,text:$('g_x').value.trim(),img:img})},function(){$('g_f').value='';$('g_x').value='';gmsg('Momento salvo 💕');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();gler()})})}
+function gapagar(){if(confirm('Apagar este momento?'))ggravar(function(s){s.delete(GV)},function(){$('gv').hidden=true;gler()})}
+function info(f){var b=db.baby||{},r=[f.date.split('-').reverse().join('/')];
+ if(b.nasc&&f.date>=b.nasc){var n=D(b.nasc),d=D(f.date),m=0;while(addM(n,m+1)<=d)m++;r.push(m?m+(m===1?' mês':' meses'):Math.round((d-n)/864e5)+' dias')}
+ [['kg',' kg'],['cm',' cm']].forEach(function(k){var l=(b.med||[]).filter(function(x){return x[k[0]]&&x.d<=f.date});if(l.length)r.push(String(l[l.length-1][k[0]]).replace('.',',')+k[1])});
+ return r.join(' · ')}
+function gcard(f){return '<button onclick="gabrir('+f.id+')"><img src="'+f.img+'" alt=""><b>'+esc(f.title)+'</b><small>'+info(f)+'</small></button>'}
+function gver(){var m=GL.filter(function(f){return f.title==='Mesversário'}),o=GL.filter(function(f){return f.title!=='Mesversário'}).reverse();
+ $('g_mes').innerHTML=m.map(gcard).join('')||'<small>A primeira foto de mesversário aparece aqui.</small>';
+ $('g_mom').innerHTML=o.map(gcard).join('')||'<small>Guarde o primeiro sorriso, o primeiro banho…</small>'}
+var GV=0;
+function gabrir(id){var f=GL.filter(function(x){return x.id===id})[0];GV=id;$('gv_i').src=f.img;$('gv_t').innerHTML='<b>'+esc(f.title)+'</b><br>'+info(f)+(f.text?'<p>'+esc(f.text)+'</p>':'');$('gv').hidden=false}
+function gexp(){if(!GL.length)return gmsg('Ainda não há fotos.');var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify({galeria:GL})],{type:'application/json'}));l.download='galeria-bebe.json';document.body.appendChild(l);l.click();l.remove()}
+function gimp(inp){var r=new FileReader();r.onload=function(){try{var l=JSON.parse(r.result).galeria.filter(function(f){return typeof f.id==='number'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f.img)&&/^\d{4}-\d\d-\d\d$/.test(f.date)});ggravar(function(s){l.forEach(function(f){s.put(f)})},function(){gmsg(l.length+' fotos restauradas.');gler()})}catch(e){gmsg('Esse arquivo não é um backup da galeria.')}inp.value=''};r.readAsText(inp.files[0])}
+$('g_d').value=local(Date.now()).slice(0,10);if(window.indexedDB)gler();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>
 </body></html>
