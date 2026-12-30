@@ -1,0 +1,138 @@
+name: Gerar APK
+on:
+  push:
+    paths: ['index.html', 'icone.png', '.github/workflows/apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      N: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - name: Montar o projeto Android
+        run: |
+          test -f index.html || { echo "FALTA o index.html na raiz do repositorio"; exit 1; }
+          P=apk/app; M=$P/src/main
+          mkdir -p $M/assets $M/res/drawable $M/java/br/mamae/app
+          cp index.html $M/assets/
+          if [ -f icone.png ]; then cp icone.png $M/res/drawable/icone.png; ICON=@drawable/icone; else ICON=@android:drawable/sym_def_app_icon; fi
+          echo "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" | base64 -d > $P/chave.p12
+          cat > apk/settings.gradle <<'X'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          include ':app'
+          X
+          cat > $P/build.gradle <<'X'
+          plugins { id 'com.android.application' version '8.7.3' }
+          android {
+            namespace 'br.mamae.app'
+            compileSdk 35
+            defaultConfig { applicationId 'br.mamae.app'; minSdk 29; targetSdk 34; versionCode System.getenv('N').toInteger(); versionName '1.' + System.getenv('N') }
+            signingConfigs { fixa { storeFile file('chave.p12'); storeType 'pkcs12'; storePassword 'mamae123'; keyAlias 'mamae'; keyPassword 'mamae123' } }
+            buildTypes { debug { signingConfig signingConfigs.fixa } }
+          }
+          X
+          cat > $M/AndroidManifest.xml <<X
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.VIBRATE"/>
+            <application android:label="Ajudante da Mamãe" android:icon="$ICON" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+              <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          X
+          cat > $M/java/br/mamae/app/MainActivity.java <<'X'
+          package br.mamae.app;
+          import android.app.Activity;
+          import android.content.*;
+          import android.net.Uri;
+          import android.os.*;
+          import android.provider.MediaStore;
+          import android.view.WindowManager;
+          import android.webkit.*;
+          import android.widget.Toast;
+          import java.io.*;
+
+          public class MainActivity extends Activity {
+            WebView w;
+            ValueCallback<Uri[]> escolha;
+
+            @Override protected void onCreate(Bundle b) {
+              super.onCreate(b);
+              getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+              w = new WebView(this);
+              setContentView(w);
+              WebSettings s = w.getSettings();
+              s.setJavaScriptEnabled(true);
+              s.setDomStorageEnabled(true);
+              s.setMediaPlaybackRequiresUserGesture(false);
+              w.addJavascriptInterface(this, "Android");
+              w.setWebViewClient(new WebViewClient() {
+                @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                  if (!"app.local".equals(r.getUrl().getHost())) return null;
+                  try { return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html")); }
+                  catch (IOException e) { return null; }
+                }
+                @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                  if ("app.local".equals(r.getUrl().getHost())) return false;
+                  try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (Exception e) {}
+                  return true;
+                }
+                @Override public void onPageFinished(WebView v, String u) {
+                  v.evaluateJavascript("HTMLAnchorElement.prototype.click=(function(o){return function(){var n=this.download;if(n&&this.href.indexOf('blob:')===0){fetch(this.href).then(function(r){return r.text()}).then(function(t){Android.salvar(n,t)})}else o.call(this)}})(HTMLAnchorElement.prototype.click)", null);
+                }
+              });
+              w.setWebChromeClient(new WebChromeClient() {
+                @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                  if (escolha != null) escolha.onReceiveValue(null);
+                  escolha = cb;
+                  Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                  i.addCategory(Intent.CATEGORY_OPENABLE);
+                  String[] a = p.getAcceptTypes();
+                  i.setType(a.length > 0 && a[0].startsWith("image") ? "image/*" : "*/*");
+                  try { startActivityForResult(i, 1); } catch (Exception e) { escolha = null; return false; }
+                  return true;
+                }
+              });
+              w.loadUrl("https://app.local/");
+            }
+
+            @Override protected void onActivityResult(int q, int r, Intent d) {
+              if (q == 1 && escolha != null) {
+                escolha.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r, d));
+                escolha = null;
+              }
+            }
+
+            @JavascriptInterface public void salvar(String nome, String texto) {
+              String msg = "Salvo em Downloads: " + nome;
+              try {
+                ContentValues c = new ContentValues();
+                c.put(MediaStore.Downloads.DISPLAY_NAME, nome);
+                Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, c);
+                try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(texto.getBytes("UTF-8")); }
+              } catch (Exception e) { msg = "Não foi possível salvar o arquivo"; }
+              final String m = msg;
+              runOnUiThread(() -> Toast.makeText(this, m, Toast.LENGTH_LONG).show());
+            }
+          }
+          X
+      - name: Compilar
+        run: |
+          gradle -p apk :app:assembleDebug
+          cp apk/app/build/outputs/apk/debug/app-debug.apk ajudante-da-mamae.apk
+      - name: Publicar para baixar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$N" ajudante-da-mamae.apk --title "Ajudante da Mamãe v$N" --notes "APK para Android"
