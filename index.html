@@ -214,7 +214,7 @@ header{font-size:21px;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 18p
 <div class="card"><h3>📸 Galeria do bebê</h3><h4>Mês a mês</h4><div class="gal fila" id="g_mes"></div><h4>Primeiras vezes e momentos</h4><div class="gal" id="g_mom"></div></div>
 <details class="card"><summary>➕ Guardar um momento</summary><label>Foto<input class="note" type="file" accept="image/*" id="g_f"></label><label>O que é<select class="note" id="g_t"><option>Mesversário</option><option>Primeiro sorriso</option><option>Primeiro banho</option><option>Primeiro dentinho</option><option>Rolou sozinho</option><option>Sentou</option><option>Primeiros passos</option><option>Momento especial</option></select></label><label>Data da foto<input class="note" type="date" id="g_d"></label><input class="note" id="g_x" placeholder="Uma frase para lembrar (opcional)" aria-label="Frase"><button class="btn s" onclick="gsalvar()">Salvar momento</button><p class="c2" id="g_msg" role="status"></p>
 <div class="mini"><button onclick="gexp()">Backup das fotos</button><label class="bk">Restaurar fotos<input type="file" accept=".json,application/json" hidden onchange="gimp(this)"></label></div></details>
-<details class="card" id="b_dados"><summary>📝 Dados do bebê</summary><div class="g2"><label class="all">Nome<input class="note" id="b_nome" type="text" ></label><label class="all">Nascimento<input class="note" id="b_nasc" type="date" ></label><label>Sexo<select class="note" id="b_sexo"><option value="">Escolha</option><option value="F">Menina</option><option value="M">Menino</option></select></label><label class="">Semanas de gestação<input class="note" id="b_sem" type="text" inputmode="decimal"></label><label class="">Peso ao nascer (kg)<input class="note" id="b_peso" type="text" inputmode="decimal"></label><label class="">Altura ao nascer (cm)<input class="note" id="b_alt" type="text" inputmode="decimal"></label></div><button class="btn g" onclick="saveBaby()">Salvar dados</button></details>
+<details class="card" id="b_dados"><summary>📝 Dados do bebê</summary><div class="g2"><label class="all">Nome<input class="note" id="b_nome" type="text" ></label><label class="all">Nascimento<input class="note" id="b_nasc" type="date" ></label><label>Sexo<select class="note" id="b_sexo"><option value="">Escolha</option><option value="F">Menina</option><option value="M">Menino</option></select></label><label class="">Semanas de gestação<input class="note" id="b_sem" type="text" inputmode="decimal"></label><label class="">Peso ao nascer (kg)<input class="note" id="b_peso" type="text" inputmode="decimal"></label><label class="">Peso na alta da maternidade (kg)<input class="note" id="b_alta" type="text" inputmode="decimal"></label><label class="">Altura ao nascer (cm)<input class="note" id="b_alt" type="text" inputmode="decimal"></label></div><button class="btn g" onclick="saveBaby()">Salvar dados</button></details>
 <div class="card"><h3>📈 Crescimento</h3><div id="b_cresc"></div><p class="c2"><small>A faixa da OMS é uma referência. O pediatra avalia a curva ao longo do tempo.</small></p></div>
 <details class="card" id="b_nova"><summary>⚖️ Nova medida</summary><div class="g2"><label class="all">Data<input class="note" id="m_d" type="date" ></label><label class="">Peso (kg)<input class="note" id="m_kg" type="text" inputmode="decimal"></label><label class="">Altura (cm)<input class="note" id="m_cm" type="text" inputmode="decimal"></label></div><button class="btn g" onclick="addMed()">Registrar medida</button><div id="b_med"></div></details>
 <div class="card"><h3>💉 Vacinas</h3><div id="b_vac"></div><p class="c2"><small>Calendário do SUS 2026. Confirme na caderneta e no posto.</small></p></div>
@@ -666,7 +666,7 @@ function ref(kind,days){var b=bb();if(!OMS[b.sexo])return null;
  var i=0;while(i<AG.length-2&&m>AG[i+1])i++;var f=(m-AG[i])/(AG[i+1]-AG[i]);
  return OMS[b.sexo][kind].map(function(a){return a[i]+(a[i+1]-a[i])*f})}
 function judge(v,r){return v<r[0]?'⚠️ abaixo da faixa: converse com o pediatra':v>r[2]?'acima da faixa: comente com o pediatra':'✅ dentro da faixa'}
-function saveBaby(){var b=bb();['nome','nasc','sexo','sem'].forEach(function(k){b[k]=$('b_'+k).value});b.peso=num('b_peso');b.alt=num('b_alt');save();renderBaby()}
+function saveBaby(){var b=bb();['nome','nasc','sexo','sem'].forEach(function(k){b[k]=$('b_'+k).value});b.peso=num('b_peso');b.alta=num('b_alta');if(b.peso>30||b.alta>30)return alert('Informe o peso em kg (ex.: 2,780).');b.alt=num('b_alt');save();renderBaby()}
 function addMed(){var b=bb(),m={d:$('m_d').value,kg:num('m_kg'),cm:num('m_cm')};
  if(!b.nasc||!m.d||!(m.kg||m.cm))return alert('Salve a data de nascimento e informe a data e uma medida.');
  if(m.d<b.nasc||D(m.d)>new Date())return alert('Confira a data da medida.');
@@ -676,31 +676,62 @@ function delMed(i){if(confirm('Apagar esta medida?')){bb().med.splice(i,1);save(
 function vac(i,on){var v=bb().vac;if(on)v[i]=new Date().toISOString().slice(0,10);else delete v[i];save();renderBaby()}
 function addQ(){var t=$('q_t').value.trim();if(t){bb().q.push(t);$('q_t').value='';save();renderBaby()}}
 function delQ(i){bb().q.splice(i,1);save();renderBaby()}
+function kgTxt(v){return String(v).replace('.',',')+' kg'}
+function difTxt(a,z){var d=Math.round((z-a)*1000);return d>0?'ganhou '+d+' g':d<0?'perdeu '+(-d)+' g':'mesmo peso'}
+function resumoPeso(b,born){
+ var l=b.med.filter(function(x){return x.kg}),c=l[l.length-1],h='';
+ if(!b.peso&&!b.alta)return '';
+ if(b.peso)h+='<br>Nasceu: <b>'+kgTxt(b.peso)+'</b>';
+ if(b.alta)h+='<br>Saiu da maternidade: <b>'+kgTxt(b.alta)+'</b>'+(b.peso?' ('+difTxt(b.peso,b.alta)+')':'');
+ if(c)h+='<br>Agora: <b>'+kgTxt(c.kg)+'</b> ('+difTxt(b.alta||b.peso,c.kg)+(b.alta?' desde a alta':' desde o nascimento')+')';
+ if(c&&b.alta&&b.peso)h+='<br>Desde o nascimento: <b>'+difTxt(b.peso,c.kg)+'</b>';
+ var u=c?c.kg:b.alta,age=born?Math.round(((c?D(c.d):new Date())-born)/864e5):0;
+ if(b.peso&&u&&u<b.peso&&age<=30)h+='<br><small>Nos primeiros dias é comum perder até 10% do peso. Se perder mais que isso ('+((1-u/b.peso)*100).toFixed(1).replace('.',',')+'% agora) ou não recuperar até 2 semanas, procure o pediatra.</small>';
+ return '<p>'+h.slice(4)+'</p>'}
+function graficoPeso(b,born){
+ if(!born)return '';
+ var p=[];if(b.peso)p.push([0,b.peso]);if(b.alta)p.push([2,b.alta]);
+ b.med.forEach(function(x){if(x.kg)p.push([Math.round((D(x.d)-born)/864e5),x.kg])});
+ if(p.length<2)return '';
+ p.sort(function(x,y){return x[0]-y[0]});
+ var max=Math.max(30,p[p.length-1][0]),faixa=[],i,d,r;
+ for(i=0;i<=40;i++){d=max*i/40;r=ref('kg',d);if(r)faixa.push([d,r])}
+ var ys=p.map(function(x){return x[1]});faixa.forEach(function(f){ys.push(f[1][0],f[1][2])});
+ var lo=Math.floor(Math.min.apply(null,ys)*2)/2,hi=Math.ceil(Math.max.apply(null,ys)*2)/2;if(hi===lo)hi+=.5;
+ function X(v){return (36+v/max*274).toFixed(1)}
+ function Y(v){return (150-(v-lo)/(hi-lo)*140).toFixed(1)}
+ function pts(a){return a.map(function(q){return X(q[0])+','+Y(q[1])}).join(' ')}
+ var g='<svg viewBox="0 0 320 172" role="img" aria-label="Gráfico do peso" style="width:100%;height:auto;font-size:11px" fill="currentColor">';
+ [lo,(lo+hi)/2,hi].forEach(function(v){g+='<line x1="36" x2="310" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="currentColor" opacity=".15"/><text x="0" y="'+(+Y(v)+4)+'">'+String(+v.toFixed(2)).replace('.',',')+'</text>'});
+ if(faixa.length>1)g+='<polygon fill="#4caf7d" opacity=".22" points="'+pts(faixa.map(function(f){return [f[0],f[1][2]]}).concat(faixa.map(function(f){return [f[0],f[1][0]]}).reverse()))+'"/><polyline fill="none" stroke="#4caf7d" stroke-dasharray="4 3" points="'+pts(faixa.map(function(f){return [f[0],f[1][1]]}))+'"/>';
+ g+='<polyline fill="none" stroke="#d6457a" stroke-width="2.5" points="'+pts(p)+'"/>';
+ p.forEach(function(q){g+='<circle cx="'+X(q[0])+'" cy="'+Y(q[1])+'" r="3.5" fill="#d6457a"/>'});
+ g+='<text x="36" y="168">nascimento</text><text x="310" y="168" text-anchor="end">'+max+' dias</text></svg>';
+ return g+'<small>Linha rosa: peso da bebê (kg).'+(faixa.length>1?' Área verde: faixa da OMS; tracejado: mediana.':' Informe o sexo para ver a faixa da OMS.')+'</small>'}
 function renderBaby(){
  var b=bb(),now=new Date(),h='';
- ['nome','nasc','sexo','sem','peso','alt'].forEach(function(k){$('b_'+k).value=b[k]||''});
+ ['nome','nasc','sexo','sem','peso','alta','alt'].forEach(function(k){$('b_'+k).value=b[k]||''});
  if(!$('m_d').value)$('m_d').value=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
  var born=b.nasc?D(b.nasc):null;
  if(born){var days=Math.floor((now-born)/864e5),m=0;while(addM(born,m+1)<=now)m++;
   h='<div class="pred">'+(b.nome?esc(b.nome)+': ':'')+m+(m===1?' mês':' meses')+' e '+Math.floor((now-addM(born,m))/864e5)+' dias</div><small>'+days+' dias de vida · próximo mesversário em '+br(addM(born,m+1))+'</small>'}
  $('b_idade').innerHTML=h||'<b>Olá, mamãe!</b><br>Preencha os dados do bebê.';
  if(!renderBaby.ok){renderBaby.ok=1;$('b_dados').open=!born}
- $('b_chips').innerHTML=[['kg','Peso',' kg',b.peso],['cm','Altura',' cm',b.alt]].map(function(t){var l=b.med.filter(function(x){return x[t[0]]}),v=l.length?l[l.length-1][t[0]]:t[3];return '<div>'+t[1]+'<b>'+(v?String(v).replace('.',',')+t[2]:'–')+'</b></div>'}).join('');
+ $('b_chips').innerHTML=[['kg','Peso',' kg',b.alta||b.peso],['cm','Altura',' cm',b.alt]].map(function(t){var l=b.med.filter(function(x){return x[t[0]]}),v=l.length?l[l.length-1][t[0]]:t[3];return '<div>'+t[1]+'<b>'+(v?String(v).replace('.',',')+t[2]:'–')+'</b></div>'}).join('');
  var hoje=dayKey(now),dia=db.diapers.filter(function(x){return dayKey(x.time)===hoje});
  $('b_chips').innerHTML+='<div>Mamadas hoje<b>'+sessions().filter(function(x){return dayKey(x.start)===hoje}).length+'</b></div><div>Fraldas hoje<b>'+dia.length+'</b><small>'+dia.filter(function(x){return x.type!=='coco'}).length+' com xixi · '+dia.filter(function(x){return x.type!=='xixi'}).length+' com cocô</small></div>';
  var g='';
  [['kg','Peso','kg',b.peso],['cm','Altura','cm',b.alt]].forEach(function(t){
   var l=b.med.filter(function(x){return x[t[0]]});if(!born||!l.length)return;
   var c=l[l.length-1],age=Math.round((D(c.d)-born)/864e5),r=ref(t[0],age);
-  g+='<p><b>'+t[1]+' atual: '+c[t[0]]+' '+t[2]+'</b> ('+br(D(c.d))+')';
-  if(t[3]){var dif=c[t[0]]-t[3];g+='<br>Desde o nascimento: '+(dif>=0?'+':'')+(t[0]==='kg'?Math.round(dif*1000)+' g':dif.toFixed(1)+' cm')}
+  g+='<p><b>'+t[1]+(t[0]==='kg'?' na curva: ':' atual: ')+c[t[0]]+' '+t[2]+'</b> ('+br(D(c.d))+')';
+  if(t[0]==='cm'&&t[3]){var dif=c[t[0]]-t[3];g+='<br>Desde o nascimento: '+(dif>=0?'+':'')+dif.toFixed(1)+' cm'}
   var p=l.length>1?l[l.length-2]:null,pa=p?Math.round((D(p.d)-born)/864e5):0;
   if(t[0]==='kg'&&p&&age>pa){var r0=ref('kg',pa);g+='<br>Desde a medida anterior: '+Math.round((c.kg-p.kg)*1000/(age-pa))+' g por dia'+(r&&r0?' (mediana da curva: '+Math.round((r[1]-r0[1])*1000/(age-pa))+' g)':'')}
   if(r)g+='<br>Referência OMS para a idade: '+r[0].toFixed(1)+' a '+r[2].toFixed(1)+' '+t[2]+' (mediana '+r[1].toFixed(1)+')<br>'+judge(c[t[0]],r);
   else g+='<br><small>Para comparar, informe o sexo (referência até 24 meses).</small>';
-  if(t[0]==='kg'&&b.peso&&c.kg<b.peso&&age<=30)g+='<br><small>Nos primeiros dias é comum perder até 10% do peso. Se perder mais que isso ('+Math.round((1-c.kg/b.peso)*100)+'% agora) ou não recuperar até 2 semanas, procure o pediatra.</small>';
   g+='</p>'});
- $('b_cresc').innerHTML=g||'Registre uma medida para ver o ganho.';
+ $('b_cresc').innerHTML=resumoPeso(b,born)+graficoPeso(b,born)+g||'Registre uma medida para ver o ganho.';
  $('b_med').innerHTML=b.med.map(function(x,i){return '<div class="item"><span>'+br(D(x.d))+'</span><span>'+[x.kg&&x.kg+' kg',x.cm&&x.cm+' cm'].filter(Boolean).join(' · ')+' <button onclick="delMed('+i+')" aria-label="Apagar">✕</button></span></div>'}).reverse().join('');
  var box=$('b_vac'),open={},groups=[],done=0,first=true;
  [].forEach.call(box.querySelectorAll?box.querySelectorAll('details'):[],function(x){open[x.dataset.m]=x.open});
@@ -753,7 +784,7 @@ function resumo(){ex();var h=hojeIni(),ini=h-7*864e5,dias={};
   if(d.length)r.push('Fraldas: '+m(d.length)+' · com xixi '+m(d.filter(function(x){return x.type!=='coco'}).length)+' · com cocô '+m(d.filter(function(x){return x.type!=='xixi'}).length));
   if(s.length)r.push('Sono registrado: '+fmtMin(s.reduce(function(a,x){return a+x.end-x.start},0)/n))}
  else r.push('Ainda não há um dia completo de registros.');
- [['kg','Peso','kg',b.peso],['cm','Altura','cm',b.alt]].forEach(function(k){var l=med.filter(function(x){return x[k[0]]}),u=l[l.length-1];if(u)r.push(k[1]+': '+u[k[0]]+' '+k[2]+' em '+u.d.split('-').reverse().join('/')+(k[3]?' (ao nascer '+k[3]+' '+k[2]+')':''))});
+ [['kg','Peso','kg',b.peso],['cm','Altura','cm',b.alt]].forEach(function(k){if(k[0]==='kg'&&b.alta)r.push('Peso na alta: '+kgTxt(b.alta));var l=med.filter(function(x){return x[k[0]]}),u=l[l.length-1];if(u)r.push(k[1]+': '+u[k[0]]+' '+k[2]+' em '+u.d.split('-').reverse().join('/')+(k[3]?' (ao nascer '+k[3]+' '+k[2]+')':''))});
  if(db.meds.length)r.push('Remédios/vitaminas: '+db.meds.map(function(x){return x.nome+(x.dose?' ('+x.dose+')':'')}).join(', '));
  if((b.q||[]).length)r.push('Dúvidas:\n- '+b.q.join('\n- '));
  return r.join('\n')}
